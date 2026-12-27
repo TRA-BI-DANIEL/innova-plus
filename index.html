@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>INNOVA PLUS</title>
+<style>
+body{font-family:sans-serif;background:#FFF7ED;margin:0;padding:16px}
+h1{color:#0A7A42;font-size:28px} h1 span{color:#FF6B00}
+.card{background:#0A7A42;color:#fff;padding:16px;border-radius:16px}
+button{border:0;padding:10px 14px;border-radius:20px;margin:4px;background:#FF6B00;color:#fff;font-weight:bold}
+.chat{background:#fff;border-radius:12px;padding:12px;margin-top:12px;min-height:140px}
+input{width:68%;padding:11px;border-radius:20px;border:1px solid #ddd}
+.task{background:#fff;padding:12px;border-radius:12px;margin-top:8px}
+</style></head><body>
+<h1>INNOVA <span>PLUS</span></h1>
+<p><b>Apprendre. Innover. Grandir.</b><br>Christ-Daniel - Version Web</p>
+
+<button onclick="setLang('fr')">Français</button>
+<button onclick="setLang('baoule')">Baoulé</button>
+<button onclick="setLang('dioula')">Dioula</button>
+<button onclick="setLang('en')">English</button>
+
+<div class="card"><b>✨ AI Assistant</b><p id="welcome">Pose-moi une question, je suis là pour t'aider !</p></div>
+
+<div class="chat" id="chat">👋 Bonjour Christ-Daniel, que veux-tu apprendre aujourd'hui ?</div>
+<br><input id="q" placeholder="Écris ta question...">
+<button onclick="ask()">Envoyer</button>
+
+<h3>📚 Learning</h3>
+<div class="task">Leçon 3 : Les fractions <button onclick="alert('Bravo ! Leçon commencée')">Commencer</button></div>
+<div class="task">Quiz Maths : 2+2 = ? <button onclick="alert('Bonne réponse : 4')">Répondre</button></div>
+
+<h3>✅ Tâches du jour</h3>
+<div class="task"><input type="checkbox"> Lire leçon 3 : Les fractions</div>
+<div class="task"><input type="checkbox"> Faire exercice de maths</div>
+<div class="task"><input type="checkbox"> Explorer en Réalité Augmentée</div>
+
+<script>
+let lang='fr';
+function setLang(l){lang=l;
+let m={fr:'Pose-moi une question !',baoule:"Bisa mi, n'sekle ?",dioula:'I ka nininkali ke ?',en:'Ask me anything !'};
+document.getElementById('welcome').innerText=m[l];}
+function ask(){
+let q=document.getElementById('q').value;
+let c=document.getElementById('chat');
+if(!q) return;
+c.innerHTML+='<p><b>Toi :</b> '+q+'</p>';
+let r = lang=='baoule' ? "Yô n'woun, a yô sran ! On va apprendre ensemble." :
+lang=='dioula' ? 'A ka nyi, an ben kalan ke gnongon !' :
+lang=='en' ? 'Great question ! Let’s learn it step by step.' :
+'Super question ! On va décomposer ça étape par étape. Veux-tu un exemple ?';
+c.innerHTML+='<p><b>INNOVA IA :</b> '+r+'</p>';
+document.getElementById('q').value='';}
+</script></body></html>
